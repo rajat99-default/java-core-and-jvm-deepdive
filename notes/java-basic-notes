@@ -437,3 +437,70 @@ System.out.println(q.multiply(10, 20));
 * Kyunki tumne `multiply` se `static` hata diya tha, ab `multiply` ek **instance method** ban gaya—yaani ab use chalne ke liye ek object (dabba) chahiye tha. Isliye `q` banana pada.
 * Lekin `JavaPractice4` class ke andar koi personal variable (jaise `int x;` ya `String name;`) toh hai hi nahi! Dabba bilkul khaali hai.
 * Khaali dabba sirf ek `a * b` karne ke liye banana memory ki barbaadi hai. Isliye aise helper methods ko `static` rakhna best hota hai, taaki seedha `multiply(10, 20)` chal sake bina `q` banaye.
+
+
+
+Aaja bhai, **Arrays in Java** ke saare classic interview aur compiler traps ek hi shot mein clear karte hain:
+
+### 1. Object Array Ka `NullPointerException` Trap
+
+```java
+Student[] arr = new Student[3];
+arr[0].rollNo = 1; // Runtime Crash: NullPointerException!
+
+```
+
+* **Trap:** `new Student[3]` se `Student` ke objects nahi bante—teeno slots mein `null` bhara hota hai. Pehle `arr[0] = new Student(...);` assign karna padega, uske baad hi `.rollNo` ya koi method call kar sakte hain.
+
+### 2. Array Covariance & `ArrayStoreException` Trap
+
+Java mein arrays **covariant** hote hain (agar `Dog` extends `Animal`, toh `Dog[]` ko `Animal[]` ke reference mein assign kar sakte hain)—lekin isme runtime trap hai:
+
+```java
+String[] strs = new String[2];
+Object[] objs = strs; // Compile ho jayega!
+objs[0] = 123;        // Runtime Crash: ArrayStoreException!
+
+```
+
+* **Trap:** `objs` ka compile-time type `Object[]` hai, isliye `objs[0] = 123;` compile time par pass ho jaata hai. Lekin runtime par actual array `String[]` hai, jo `Integer` (`123`) accept nahi kar sakta aur `ArrayStoreException` fek deta hai.
+
+### 3. `arr.length` vs `str.length()` vs `list.size()`
+
+* **Array:** `arr.length` ek **field/property** hai (`()` nahi aata). `arr.length()` likhne par **Compile Error** aata hai.
+* **`String`:** `str.length()` ek **method** hai (`()` aata hai). `str.length` likhne par **Compile Error** aata hai.
+* **`ArrayList` / Collections:** `list.size()` ek **method** hai.
+
+### 4. `final` Array Ka Sabse Bada Interview Trap
+
+```java
+final int[] arr = {10, 20, 30};
+arr[0] = 99;        // Allowed! Array ke andar ke elements badal sakte hain
+// arr = new int[3]; // Compile Error! 'arr' reference ko naye array par point nahi kar sakte
+
+```
+
+* **Trap:** `final` lagane se array **immutable** nahi hota—sirf us reference variable `arr` ka address/binding lock hota hai ki woh kisi aur array ko point na kare. Andar ke elements freely modify kiye ja sakte hain.
+
+### 5. Anonymous Array Initializer Rule (`new int[]{...}`)
+
+```java
+int[] a;
+// a = {1, 2, 3}; // Compile Error! Declaration ke baad alag line mein {1, 2, 3} nahi chalta
+a = new int[]{1, 2, 3}; // Sahi tareeka!
+
+```
+
+* Direct `{1, 2, 3}` initializer sirf **declaration ke saath** (`int[] a = {1, 2, 3};`) kaam karta hai. Baad mein assign karna ho ya method call mein directly pass karna ho (`printArr(new int[]{1, 2, 3});`), toh `new int[]{...}` likhna padta hai.
+* Saath mein `new int[5]{1, 2, 3, 4, 5}` bhi **Compile Error** deta hai—size aur initializer dono ek saath nahi de sakte.
+
+### 6. `Arrays.equals()` vs `arr1.equals(arr2)` vs `arr1 == arr2`
+
+* `arr1 == arr2`: Check karta hai ki dono references **same array object** ko point kar rahe hain ya nahi.
+* `arr1.equals(arr2)`: Array `Object` class ko override nahi karta—isliye yeh bhi `==` ki tarah **reference equality** hi check karta hai, elements compare nahi karta!
+* **Elements compare karne ke liye:** `Arrays.equals(arr1, arr2)` use karte hain (1D ke liye), aur nested/2D arrays ke liye `Arrays.deepEquals(a, b)`.
+
+---
+
+Arrays ke saare main traps ab cover ho gaye. Agla GfG page paste kar, pehle uska clean basic lesson padhenge!
+
