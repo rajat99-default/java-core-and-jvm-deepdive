@@ -1,0 +1,39 @@
+1 mahine mein JVM ko basic se deep level tak samajhne ke liye **bottom-up / first-principles approach** sabse effective rahegi—jisme har hafte tum code likhoge, `javap -c -v` se bytecode dekhoge, aur memory/GC/JIT behaviour ko observe karoge.
+
+### Week 1: Execution Pipeline, Bytecode & Class Loading (Basic to Core)
+
+* **Source Code → Bytecode → Execution:** Samjho `javac` `.java` ko platform-independent bytecode (`.class`) mein kaise badalta hai, aur JVM usko kaise run karta hai.
+* **Class Loading Lifecycle:** Loading, Linking (Verification, Preparation, Resolution), aur Initialization (`<clinit>` vs `<init>`).
+* **Parent Delegation Model:** Bootstrap, Platform/Extension, aur Application ClassLoader kaise kaam karte hain, aur `ClassNotFoundException` vs `NoClassDefFoundError` kab aata hai.
+* **Practical Drill:** Chhote loops, conditionals, aur method calls likh ke `javap -c -p` chalaao aur dekho stack-based bytecode instructions (`iload`, `istore`, `invokevirtual`, `invokestatic`) kaise kaam karti hain.
+
+### Week 2: Runtime Data Areas & Memory Mechanics (Stack vs. Heap)
+
+* **JVM Memory Layout:** Thread-private areas (PC Register, JVM Stack frames, Native Method Stack) vs. shared areas (Heap, Metaspace).
+* **Stack Frame Internals:** Local Variable Array, Operand Stack, aur Frame Data—recursive calls pe `StackOverflowError` kaise trigger hota hai.
+* **Object Layout & References:** Heap mein objects kaise allocate hote hain, reference vs. value semantics, string pool/immutability basics, aur `OutOfMemoryError: Java heap space` vs. Metaspace OOM.
+* **Practical Drill:** Memory leak/OOM aur `StackOverflowError` ke chhote reproducer programs banao aur `-Xms`, `-Xmx` flags ke saath run karke behaviour observe karo.
+
+### Week 3: Garbage Collection & Object Lifecycle (Deep Mechanics)
+
+* **Reachability & GC Roots:** Reference counting kyun nahi hoti, GC roots kya hote hain, aur strong/soft/weak/phantom references ka role.
+* **Generational Hypothesis:** Young Gen (Eden, Survivor S0/S1) aur Old Gen kyun banaye gaye hain; minor vs. major/full GC cycles.
+* **GC Algorithms & Trade-offs:** Serial, Parallel, G1 GC (region-based + pause goals), aur low-latency collectors (ZGC/Shenandoah) ka high-level working model—throughput vs. latency vs. footprint.
+* **Practical Drill:** `-XX:+PrintGCDetails` ya unified GC logging (`-Xlog:gc*`) enable karke allocation rate badhao aur dekho objects kab promote ya collect ho rahe hain.
+
+### Week 4: JIT Compilation, Concurrency & Diagnostics (Production Depth)
+
+* **Interpreter + JIT (C1 & C2 / Tiered Compilation):** Hot methods kaise detect hote hain, method inlining, escape analysis (scalar replacement / lock elision), aur deoptimization kab hoti hai.
+* **Thread & Lock Internals:** Java Memory Model (JMM) ke core ideas (`volatile`, happens-before, visibility vs. atomicity) aur JVM monitor/lock states (biased/thin/inflated lock concepts).
+* **Observability Tools:** `jps`, `jcmd`, `jstack` (thread dumps / deadlocks), aur `jmap` ya JDK Flight Recorder (JFR) se live JVM inspect karna seekho.
+* **Practical Drill:** Ek CPU-bound loop aur ek multi-threaded contention/deadlock scenario run karo, thread dump lo, aur JFR se hot methods/allocation spots dekho.
+
+---
+
+### 1-Mahine Ki Execution Rules
+
+1. **Har Topic Ke Saath Ek Chhota Experiment:** Sirf theory padhne ke bajaye har concept ka 30–50 lines ka reproducer code likho aur output/flags se verify karo.
+2. **Deep Ka Matlab "Master-Level Internals" Nahi:** 1 mahine mein assembly-level JIT compiler ya har GC edge-case ka RFC ratne ki zaroorat nahi hai—itni clarity kaafi hai ki tum **memory leaks, GC pauses, concurrency bugs, aur `javap` / thread dumps** ko confidently reason kar sako.
+3. **Kafka / Backend Connection:** JVM memory, GC pauses, aur thread/IO behaviour samajhne se tumhe Java backend aur Apache Kafka client/broker internals samajhne mein direct edge milega.
+
+Aaj se shuru kar rahe ho toh Week 1 ke liye sabse pehle `javap -c` se ek simple `for` loop aur method call ka bytecode inspect karke dekho—kya tumhare system pe `java` aur `javap` CLI ready hain?
