@@ -1,4 +1,4 @@
-Chalo bhai, shuru karte hain **Day 1 — Topic 1: Data Types, Stack vs Heap Memory, aur Java Pass-by-Value (Array Trap)**.
+Chalo , shuru karte hain **Day 1 — Topic 1: Data Types, Stack vs Heap Memory, aur Java Pass-by-Value (Array Trap)**.
 
 Ismein hum 3 main words ka literal matlab clear karenge: **Primitive**, **Reference**, aur **Heap vs Stack**.
 
@@ -99,7 +99,7 @@ Run karke dekho aur batao ki kyun aisa hua! Uske baad hum **Topic 2 (`static`, `
 
 
 
-Bilkul bhai, is poore concept ko ekdum clear aur step-by-step trace karke samajhte hain—kyunki ek baar yeh memory map dimaag mein baith gaya, toh Java mein kabhi null pointer, reference, ya pass-by-value ka confusion nahi hoga.
+Bilkul , is poore concept ko ekdum clear aur step-by-step trace karke samajhte hain—kyunki ek baar yeh memory map dimaag mein baith gaya, toh Java mein kabhi null pointer, reference, ya pass-by-value ka confusion nahi hoga.
 
 ---
 
@@ -185,9 +185,9 @@ Ab dekhte hain code mein step-by-step memory mein kya bana aur kya badla:
 
 > *"Java is always Pass-by-Value. When passing an object or array, Java passes a copy of the reference (memory address) by value. You can mutate the internal state of the object using that copied reference (`arr[0] = 99`), but reassigning the reference itself (`arr = new int[]{...}`) only changes the local copy and never affects the caller's reference."*
 
-Ab batao bhai—kya ab Stack, Heap, Reference, aur Pass-by-Value ka picture ekdum crystal clear ho gaya? Agar haan, toh agle step mein **Topic 2 (`static`, `final`, `this`, `super` aur OOPs)** par chalte hain!
+Ab batao —kya ab Stack, Heap, Reference, aur Pass-by-Value ka picture ekdum crystal clear ho gaya? Agar haan, toh agle step mein **Topic 2 (`static`, `final`, `this`, `super` aur OOPs)** par chalte hain!
 
-Ekdum badhiya bhai! Memory map aur pass-by-value ka concept apne dimaag mein ekdum solid baith gaya hai, aur tune notes bhi apne repo mein save kar liye hain. Yeh hui na SDE wali baat!
+Ekdum badhiya ! Memory map aur pass-by-value ka concept apne dimaag mein ekdum solid baith gaya hai, aur tune notes bhi apne repo mein save kar liye hain. Yeh hui na SDE wali baat!
 
 Ab chalte hain apne **Day 1 ke agle padav par: Topic 2 (`static`, `final`, Encapsulation & Basic OOPs)**.
 
@@ -234,7 +234,7 @@ Isko apne IntelliJ mein khud likh, run kar, aur jab likh le toh mujhe bata—phi
 Bata, shuru karein?
 
 
-Aaja ab baaki primitive data types par `~` (Bitwise NOT) ka behavior dekhte hain. Rule seedha hai: **`~` sirf integer types par kaam karta hai (`byte`, `short`, `int`, `long`)**.
+ ab baaki primitive data types par `~` (Bitwise NOT) ka behavior dekhte hain. Rule seedha hai: **`~` sirf integer types par kaam karta hai (`byte`, `short`, `int`, `long`)**.
 
 ---
 
@@ -395,7 +395,7 @@ Demo o = new Demo();
 Iska matlab hai:
 
 * **`Demo` (Class):** Sirf ek design hai ki ismein `add` naam ka ek kaam hoga. Abhi memory mein koi asli cheez nahi bani.
-* **`new Demo()` (Object):** `new` keyword bolta hai JVM ko—"bhai, Heap memory mein ek asli dabba (object) banao jisme `Demo` ke saare non-static data aur kaam rahenge."
+* **`new Demo()` (Object):** `new` keyword bolta hai JVM ko—", Heap memory mein ek asli dabba (object) banao jisme `Demo` ke saare non-static data aur kaam rahenge."
 * **`o` (Reference variable):** Ye us asli dabbe ka **address / remote control** hai, jo tumhare paas Stack memory mein rehta hai. Jab tum `o.add(10, 20)` bolte ho, toh tum remote daba kar us dabbe ko bolte ho ki apna `add` wala kaam karo.
 
 Agar tum 2 objects banaoge (`Demo o1 = new Demo();` aur `Demo o2 = new Demo();`), toh Heap mein **2 alag-alag dabbe** banenge. Dono ka apna-apna personal data hoga.
@@ -440,7 +440,7 @@ System.out.println(q.multiply(10, 20));
 
 
 
-Aaja bhai, **Arrays in Java** ke saare classic interview aur compiler traps ek hi shot mein clear karte hain:
+ , **Arrays in Java** ke saare classic interview aur compiler traps ek hi shot mein clear karte hain:
 
 ### 1. Object Array Ka `NullPointerException` Trap
 
@@ -504,3 +504,93 @@ a = new int[]{1, 2, 3}; // Sahi tareeka!
 
 Arrays ke saare main traps ab cover ho gaye. Agla GfG page paste kar, pehle uska clean basic lesson padhenge!
 
+ , **Java Multi-Dimensional Arrays** wale page ka poora clean aur complete lesson basic se cover karte hain (pehle saari concepts aur examples, traps tabhi jab tu bolega).
+
+---
+
+### 1. Multi-Dimensional Array Kya Hai?
+
+Java mein multi-dimensional array ka matlab hota hai **"array of arrays"**. 1D array mein ek straight line mein elements hote hain; 2D array mein rows aur columns (table/grid jaisa structure) bante hain, aur 3D array mein 2D grids ka collection banta hai.
+
+* Total elements ka count dimensions ke product se nikalta hai—jaise `new int[3][5][7]` mein total $3 \times 5 \times 7 = 105$ slots hote hain.
+
+---
+
+### 2. Two-Dimensional (2D) Array
+
+2D array ko aise samajh sakta hai ki tere paas `x` rows hain aur har row ke andar `y` columns hain.
+
+#### Declaration & Initialization
+
+```java
+// 1. Direct values ke sath (2 rows, 2 columns)
+int[][] arr = {
+    { 1, 2 },
+    { 3, 4 }
+};
+
+// 2. Size dekar (3 rows, 5 columns — sab initially 0)
+int[][] arr2d = new int[3][5];
+
+// 3. Sirf rows specify karke (columns baad mein alag-alag size ke bhi bana sakte hain)
+int[][] dynamicRows = new int[3][];
+dynamicRows[0] = new int[2];
+dynamicRows[1] = new int[4];
+
+```
+
+#### Access, Update & Traverse
+
+0-based indexing hoti hai: `arr[row_index][col_index]`.
+
+```java
+int[][] arr = { { 1, 2 }, { 3, 4 } };
+
+System.out.println(arr[1][1]); // 2nd row, 2nd column -> 4
+arr[0][1] = 20;                // 1st row, 2nd column update
+
+for (int i = 0; i < arr.length; i++) {              // Kitni rows hain
+    for (int j = 0; j < arr[i].length; j++) {       // Us row mein kitne columns hain
+        System.out.print(arr[i][j] + " ");
+    }
+    System.out.println();
+}
+
+```
+
+---
+
+### 3. Three-Dimensional (3D) Array
+
+3D array ko **"array of 2D arrays"** ki tarah samajh—jaise multiple 2D tables ek saath rakhe hon: `arr[i][j][k]`.
+
+```java
+int[][][] arr = {
+    { { 1, 2 }, { 3, 4 } },
+    { { 5, 6 }, { 7, 8 } }
+};
+
+System.out.println(arr[0][0][0]); // 1
+
+for (int i = 0; i < arr.length; i++) {
+    for (int j = 0; j < arr[i].length; j++) {
+        for (int k = 0; k < arr[i][j].length; k++) {
+            System.out.print(arr[i][j][k] + " ");
+        }
+        System.out.println();
+    }
+    System.out.println();
+}
+
+```
+
+---
+
+### 4. Kahan Kaam Aata Hai?
+
+* Tables/grids, matrices, aur graphs ki adjacency matrix representation mein.
+* Image data (pixel grids) aur 2D/3D state tracking (jaise DP/grid problems) mein.
+
+---
+
+Is **Multi-Dimensional Arrays** page ka poora basic lesson clear ho gaya. Bol —traps kholun iske, ya agla page laa raha hai?
