@@ -594,3 +594,62 @@ for (int i = 0; i < arr.length; i++) {
 ---
 
 Is **Multi-Dimensional Arrays** page ka poora basic lesson clear ho gaya. Bol —traps kholun iske, ya agla page laa raha hai?
+
+
+
+
+Aaja bhai, **Java Multi-Dimensional Arrays** ke saare classic interview aur runtime traps ek hi shot mein clear karte hain:
+
+### 1. First Dimension Mandatory (`new int[][5]` Compile Error!)
+
+```java
+// int[][] arr = new int[][5]; // Compile Error! Pehli dimension khali nahi chhod sakte
+int[][] arr = new int[5][];      // Valid! Pehli dimension dena zaroori hai, dusri baad mein de sakte hain
+
+```
+
+* **Trap:** Java mein 2D array ek "array of 1D arrays" hai. Pehle outer array (`rows`) ka size pata hona zaroori hai taaki uske reference slots ban sakein; inner array (`columns`) ka size baad mein alag-alag rows ke liye alag bhi set kiya ja sakta hai.
+
+### 2. `NullPointerException` When Inner Rows Are Not Initialized
+
+```java
+int[][] arr = new int[3][];
+// arr[0] abhi null hai!
+System.out.println(arr[0].length); // Runtime Crash: NullPointerException!
+
+```
+
+* **Trap:** Jab `new int[3][]` banate hain, toh `arr.length` toh `3` hota hai, lekin `arr[0]`, `arr[1]`, `arr[2]` sab `null` hote hain. Unhe use karne se pehle `arr[0] = new int[4];` jaisa array assign karna padta hai.
+
+### 3. `arr.length` vs `arr[0].length` (Rows vs Columns Confusion)
+
+* `arr.length`: Total **rows** ki count deta hai.
+* `arr[i].length`: Specific row `i` ke andar kitne **columns** hain, woh batata hai (agar jagged/irregular rows hain toh har row ki length alag ho sakti hai).
+* **Trap:** Nested loop mein bahar `i < arr.length` aur andar `j < arr[0].length` likh diya, aur row `1` ki length `0` ke length se chhoti/badi hui, toh `ArrayIndexOutOfBoundsException` aa sakta hai. Hamesha `j < arr[i].length` likho.
+
+### 4. Row Swap Trap (`arr[0] = arr[1]` References Share Karta Hai)
+
+```java
+int[][] arr = {
+    {1, 2},
+    {3, 4}
+};
+arr[0] = arr[1]; // Ab row 0 aur row 1 dono same 1D array {3, 4} ko point kar rahe hain!
+arr[1][0] = 99;  // arr[0][0] bhi 99 ho jayega!
+
+```
+
+* **Trap:** Kyunki Java mein 2D array mein har row ek alag 1D array object ka reference hoti hai, `arr[0] = arr[1]` karne par copy nahi banti—dono rows ek hi underlying array share karne lagti hain.
+
+### 5. `Arrays.equals(arr2dA, arr2dB)` vs `Arrays.deepEquals(arr2dA, arr2dB)`
+
+* `Arrays.equals(a, b)` sirf top-level elements (jo 2D array ke case mein **1D array references** hain) ko `equals()` (`==`) se compare karta hai—andar ki values ko nahi.
+* **Nested / 2D / 3D arrays** ke actual elements compare karne ke liye hamesha **`Arrays.deepEquals(a, b)`** aur print karne ke liye **`Arrays.deepToString(arr)`** use karo.
+
+### 6. Contiguous Memory Myth (C/C++ vs Java)
+
+* C/C++ mein 2D array aksar ek continuous memory block mein hota hai, **lekin Java mein har row ek separate object hoti hai** jo Heap mein kahin bhi allocate ho sakti hai—sirf unke references outer array mein store hote hain.
+
+---
+
+Multi-Dimensional Arrays ke saare main traps ab cover ho gaye. Agla GfG page paste kar, pehle uska clean basic lesson padhenge!
